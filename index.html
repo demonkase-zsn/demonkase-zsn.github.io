@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A1430">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Despertar — RPG de Mesa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#EEF3FB;--card:#fff;--ink:#0E1A33;--mut:#51607E;--ac:#1F5FFF;--acink:#fff;--line:#CFD9EC;--ok:#0A8F5B;--mid:#B7791F;--bad:#C2362F;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1430;--card:#132246;--ink:#E8F0FF;--mut:#9DB0D6;--ac:#4FE3FF;--acink:#04121F;--line:#243764;--ok:#4BE0A0;--mid:#F2C14E;--bad:#FF7A70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1430;--card:#132246;--ink:#E8F0FF;--mut:#9DB0D6;--ac:#4FE3FF;--acink:#04121F;--line:#243764;--ok:#4BE0A0;--mid:#F2C14E;--bad:#FF7A70;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:800;margin:0;line-height:1.05}
+header{padding:18px 16px 6px;max-width:640px;margin:auto}
+h1{font-size:2.6rem;transform:skewX(-6deg);letter-spacing:.5px}
+header p{margin:4px 0 0;color:var(--mut)}
+main{max-width:640px;margin:auto;padding:8px 16px 24px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:1.7rem;margin:14px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+details.card summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.card summary::after{content:"+";color:var(--ac);font-weight:700}
+details[open].card summary::after{content:"−"}
+details .b{margin-top:8px;color:var(--ink)}
+.mut{color:var(--mut);font-size:.92rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1 0 auto;min-width:76px;border:0;background:none;color:var(--mut);font:700 .8rem "Nunito Sans",sans-serif;padding:8px 2px;border-radius:8px;min-height:44px}
+nav button.on{color:var(--acink);background:var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:48px;min-height:44px;font:700 1rem "Nunito Sans",sans-serif;padding:0 10px}
+.chip.on{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.roll{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:10px;background:var(--ac);color:var(--acink);font:italic 800 1.6rem "Barlow Condensed",sans-serif;transform:skewX(-6deg)}
+.res{text-align:center;padding:14px 0}
+.dice{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.die{width:58px;height:58px;border:2px solid var(--ac);border-radius:10px;display:grid;place-items:center;font:italic 800 2rem "Barlow Condensed",sans-serif}
+.tot{font:italic 800 3.4rem/1 "Barlow Condensed",sans-serif}
+.band{font-weight:700;font-size:1.1rem}
+.flash{animation:fl .35s ease-out}
+@keyframes fl{from{box-shadow:0 0 0 6px var(--ac)}to{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hist span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.9rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:1rem "Nunito Sans",sans-serif;padding:0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.warn{color:var(--bad);font-weight:700;margin:8px 0 0}
+.trk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.trk:first-of-type{border-top:0}
+.trk b{min-width:96px}.trk .v{font:italic 800 1.6rem "Barlow Condensed",sans-serif;min-width:70px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:6px 2px}
+.stats i{display:block;font:italic 800 1.5rem "Barlow Condensed",sans-serif}
+.stats small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td{padding:4px 6px 4px 0;vertical-align:top;border-top:1px solid var(--line)}
+td:nth-child(2){width:34px;font-weight:700;color:var(--ac)}
+.tag{display:inline-block;border:1px solid var(--ac);color:var(--ac);border-radius:6px;padding:0 8px;font-size:.85rem;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Despertar</h1><p>RPG de mesa de poderes e coração. Seu kit de bolso para jogar.</p></header>
+<main>
+<section class="tab on" id="t0">
+<h2>Rolar dados</h2>
+<div class="card">
+<label>Atributo</label><div class="chips" id="ca"></div>
+<label>Modificador de situação</label><div class="chips" id="cm"></div>
+<button class="roll" id="rb">Rolar 2d6</button>
+</div>
+<div class="card res" id="res"><div class="dice"><div class="die">?</div><div class="die">?</div></div><div class="tot">–</div><div class="band mut">Toque em Rolar 2d6</div></div>
+<div class="mut">Últimas rolagens</div><div class="hist" id="hist"></div>
+</section>
+
+<section class="tab" id="t1">
+<h2>Minha ficha</h2>
+<div class="card">
+<label for="nm">Nome</label><input id="nm" autocomplete="off">
+<label for="cc">Conceito</label><input id="cc" autocomplete="off" placeholder="Estudante tímido que corre mais que o som">
+<label for="ff">Fonte de poder</label><select id="ff"></select>
+<div class="grid" id="at"></div>
+<p class="warn" id="wn"></p>
+<p class="mut">Distribua +2, +1, +1, 0 e −1, um valor em cada atributo.</p>
+</div>
+<div class="card stats"><div><i id="sv">0</i><small>Vitalidade</small></div><div><i id="se">0</i><small>Energia</small></div><div><i id="sd">0</i><small>Defesa</small></div><div><i id="sg">0</i><small>Fagulhas</small></div></div>
+<div class="card" id="tr"></div>
+<div class="card"><b>Técnicas iniciais</b><div id="tc" class="mut"></div></div>
+<button class="chip" id="rs" style="width:100%">Recuperar tudo (descanso longo)</button>
+</section>
+
+<section class="tab" id="t2"><h2>Fontes de poder</h2><p class="mut">Você começa com 2 das 3 técnicas e aprende a terceira no Rank D.</p><div id="fl"></div><details class="card"><summary>Crie a sua própria Fonte</summary><div class="b"><p><b>1. Ideia central:</b> uma frase (por exemplo, controla ímãs). <b>2. Passiva:</b> benefício pequeno e constante, sem custo. <b>3. Três técnicas:</b> custo 1 para utilidade ou movimento; custo 2 para ataque (dano 4) ou condição; custo 3 ou 4 para impacto (área ou efeito forte). <b>4. Teste:</b> o atributo mais coerente (Controle é o padrão). <b>5. Equilíbrio:</b> efeitos que anulam turnos ou desfazem eventos têm limite de 1 uso por cena. Teste a Fonte em uma aventura avulsa antes da campanha.</p></div></details></section>
+
+<section class="tab" id="t3">
+<h2>Regras rápidas</h2>
+<details class="card" open><summary>Teste básico</summary><div class="b">Role <b>2d6 + atributo</b>. <b>10+</b> sucesso total. <b>7 a 9</b> sucesso com custo. <b>6 ou menos</b> falha e a situação piora. Modificadores: +1 favorável, ajuda ou Especialidade; −1, −2, −3 para desafios maiores. Limite de ±3.</div></details>
+<details class="card"><summary>Atributos</summary><div class="b"><b>Força</b>: potência física. <b>Velocidade</b>: reflexos. <b>Percepção</b>: atenção. <b>Controle</b>: domínio do poder. <b>Coração</b>: vontade e empatia.</div></details>
+<details class="card"><summary>Valores derivados</summary><div class="b">Vitalidade = 10 + Força×2. Energia = 6 + Controle×2. Defesa = 7 + Velocidade. Fagulhas = 2 + Coração (mínimo 1).</div></details>
+<details class="card"><summary>Combate</summary><div class="b">Iniciativa: 2d6 + Velocidade. Turno: 1 ação, 1 movimento e 1 reação. Ataque: 2d6 + atributo contra a Defesa. <b>Defesa + 3</b>: acerto total (+2 de dano e efeito). Até Defesa + 2: acerta, mas há custo. Abaixo: erra. Dano: desarmado 2, arma 3, mais Força em ataques físicos. Esquiva (reação): 2d6 + Velocidade; 10+ evita tudo, 7 a 9 sofre metade.</div></details>
+<details class="card"><summary>Condições</summary><div class="b"><b>Atordoado</b>: perde a reação e −1 no próximo teste. <b>Derrubado</b>: gasta o movimento para levantar. <b>Exausto</b>: −1 em tudo (Energia 0). <b>Amedrontado</b>: −1 nos ataques contra a fonte do medo. <b>Caído</b> (Vitalidade 0): fora de ação; gaste 1 Fagulha ou passe em Coração 7+ para levantar com 1 de Vitalidade.</div></details>
+<details class="card"><summary>Energia e descanso</summary><div class="b">Forçar o limite: 2 de Vitalidade por 1 de Energia. Descanso curto (30 min): +3 de Energia. Descanso longo (noite): Energia total e metade da Vitalidade máxima.</div></details>
+<details class="card"><summary>Fagulhas</summary><div class="b">Gaste 1 para rolar de novo, ganhar +2 ao agir por um ideal ou Laço, ou levantar quando Caído. Voltam ao máximo a cada sessão. Ganhe 1 extra (até 5) quando sua Fraqueza atrapalha ou ao fazer um ato corajoso.</div></details>
+<details class="card"><summary>Ranks</summary><div class="b"><b>E</b> Iniciante · <b>D</b> Veterano: +1 atributo, +2 Energia, +2 Vitalidade, terceira técnica · <b>C</b> Elite · <b>B</b> Mestre · <b>A</b> Lenda. Cada subida dá +1 atributo, mais Energia e Vitalidade e uma técnica nova ou aprimorada. A cada sessão: 1 Ponto de Treino; 3 pontos aprimoram uma técnica ou uma Especialidade.</div></details>
+<details class="card"><summary>Adversários</summary><div class="b"><table><tr><td>Capanga</td><td></td><td>Def 7 · Vit 6 · Atq +1 · Dano 3</td></tr><tr><td>Despertado hostil</td><td></td><td>Def 8 · Vit 12 · Atq +2 · Dano 4</td></tr><tr><td>Fera mutada</td><td></td><td>Def 8 · Vit 14 · Atq +2 · Dano 5</td></tr><tr><td>Elite</td><td></td><td>Def 9 · Vit 22 · Atq +3 · Dano 5</td></tr><tr><td>Chefe</td><td></td><td>Def 10 · Vit 35 · Atq +4 · Dano 6 · age 2×</td></tr></table></div></details>
+</section>
+
+<section class="tab" id="t4"><h2>Aventuras avulsas</h2><p class="mut">Uma sessão cada, para Rank E ou D. Ao final, cada jogador ganha 1 Ponto de Treino.</p><div id="av"></div><details class="card"><summary>Como encaixar as aventuras</summary><div class="b"><p>Antes da campanha: A Fera do Beco e Treino Impossível. Entre os Arcos 1 e 2: O Sumiço no Mercado Velho e Duelo no Telhado. Antes da Sessão 7: Apagão no Colégio. Com um grupo novo, jogue as cinco em ordem: serão 5 Pontos de Treino para evoluir.</p></div></details></section>
+<section class="tab" id="t5"><h2>Guia completo</h2>
+<details class="card" open><summary>O que é RPG</summary><div class="b"><p>RPG (Role-Playing Game) é um jogo de contar histórias em grupo. Cada jogador controla um personagem. Uma pessoa, o <b>Narrador</b>, descreve o mundo e interpreta todos os outros personagens, vilões e monstros. Os <b>dados</b> decidem o que é incerto ou arriscado. Não existe vencedor: o objetivo é viver uma aventura juntos, como se escrevessem um episódio de manhwa em tempo real.</p></div></details>
+<details class="card"><summary>Quem participa e o que precisa</summary><div class="b"><p><b>Narrador:</b> apresenta cenas, interpreta NPCs, decide consequências e aplica as regras com justiça. Não é adversário dos jogadores. <b>Jogadores:</b> criam e interpretam personagens e decidem o que eles fazem. Grupo ideal: 1 Narrador + 3 a 5 jogadores, em sessões de 3 a 4 horas.</p><p>Você precisa de: este app, dois dados de seis lados (ou o rolador na aba Dados), papel e lápis para a ficha e anotações. Miniaturas e música são opcionais.</p></div></details>
+<details class="card"><summary>O ciclo do jogo</summary><div class="b"><p>1. O Narrador descreve a situação. 2. Os jogadores declaram o que fazem. 3. Se a ação é arriscada ou incerta, rola-se o dado; se é trivial ou impossível, o Narrador só decide. 4. O Narrador descreve o resultado e as consequências, e o ciclo recomeça.</p><p class="mut">Exemplo: o Narrador diz que um homem de capuz bloqueia a escada. Lia tenta passar correndo. Ela rola Velocidade: 2d6 + 2 = 9. Sucesso com custo: ela passa, mas a faísca queima seu braço (−2 de Vitalidade).</p></div></details>
+<details class="card"><summary>Vocabulário</summary><div class="b"><p><b>Personagem:</b> o herói que você interpreta. <b>Ficha:</b> os números do personagem. <b>NPC:</b> personagem do Narrador. <b>Cena:</b> um trecho da história. <b>Sessão:</b> um encontro de jogo. <b>Campanha:</b> história longa em várias sessões. <b>Teste:</b> rolagem para resolver uma ação incerta. <b>Rodada:</b> todos agem uma vez no combate. <b>Iniciativa:</b> ordem de ação. <b>2d6 + 2:</b> role dois dados, some e adicione 2.</p></div></details>
+<details class="card"><summary>Regras de ouro</summary><div class="b"><p>1. Divirtam-se; se algo trava, conversem e ajustem. 2. Diga «sim, e…» ou «sim, mas…» em vez de bloquear ideias. 3. Falhar é interessante: complica a cena, não a encerra. 4. O Narrador é árbitro, não inimigo, e os jogadores respeitam suas decisões. 5. Respeitem a mesa: combinem temas que não querem ver e usem um sinal de pausa a qualquer momento, sem explicações.</p></div></details>
+<details class="card"><summary>Criando seu personagem</summary><div class="b"><p><b>1. Conceito:</b> uma frase (estudante tímido que corre mais que o som). <b>2. Atributos:</b> distribua +2, +1, +1, 0 e −1. <b>3. Poder:</b> escolha uma Fonte e 2 técnicas. <b>4. Especialidades:</b> escolha 3 (+1 quando se aplicam). <b>5. Derivados:</b> a aba Ficha calcula tudo. <b>6. Laços:</b> 2 pessoas importantes, uma delas outro personagem de jogador. <b>7. Motivação e Fraqueza:</b> uma frase para cada. <b>8. Equipamento:</b> roupas, celular e um item pessoal.</p><p><b>Especialidades:</b> Luta, Esportes, Furtividade, Estudos, Medicina, Tecnologia, Lábia, Intuição, Sobrevivência, Liderança, Mecânica, Artes.</p><p class="mut">Exemplo: Lia «Raio» Menezes, Fonte Relâmpago, Força 0, Velocidade +2, Percepção +1, Controle +1, Coração −1. Vitalidade 10, Energia 8, Defesa 9, Fagulhas 1. Fraqueza: trava quando é o centro das atenções.</p></div></details>
+<details class="card"><summary>Guia do Narrador: preparar e conduzir</summary><div class="b"><p><b>Preparar:</b> não escreva roteiro. Tenha 3 a 5 cenas possíveis, um problema central, NPCs com uma frase sobre o que cada um quer e um gancho para a próxima sessão. <b>Dificuldade:</b> rotina, sem teste; normal, sem modificador; duro −1; muito duro −2; quase impossível −3. <b>Conduzir:</b> descreva com sentidos (2 ou 3 frases), pergunte sempre «o que você faz?», dê a cada jogador um momento, peça o dado só quando importa e termine a cena quando o momento dramático passou.</p></div></details>
+<details class="card"><summary>Guia do Narrador: falhas, NPCs e ritmo</summary><div class="b"><p><b>Falhas e custos:</b> uma boa complicação é uma nova situação, não um castigo: o inimigo foge com algo, uma testemunha vê tudo, um aliado fica em perigo, o poder gasta mais Energia, o local desaba. Pergunte: qual é a consequência mais interessante?</p><p><b>NPCs:</b> dê a cada um um desejo e um jeito de falar. Um vilão que acredita estar certo assusta mais.</p><p><b>Ritmo:</b> misture ação (lutas e resgates), treino (mentor e técnicas) e vida comum (escola, família, romance), pois é aí que Laços e Fraquezas ganham peso. Uma boa sessão tem pelo menos duas das três.</p></div></details>
+<details class="card"><summary>Sessão Zero</summary><div class="b"><p>Antes da campanha, reúnam todos por 30 a 60 minutos: 1. apresentem o tom e a premissa; 2. criem os personagens juntos e liguem os Laços; 3. combinem limites: temas que ninguém quer ver (linhas) e temas que podem existir sem detalhes (véus); 4. escolham um sinal de pausa, como levantar a mão.</p></div></details></section>
+<section class="tab" id="t6"><h2>Sombras sobre Porto Alvorada</h2><p class="mut">Campanha de 9 sessões em 3 arcos. Cada arco termina em um Marco (subida de Rank).</p>
+<details class="card" open><summary>Premissa e mundo</summary><div class="b"><p>Há vinte anos, algo despertou o <b>Lume</b>, uma energia que corre pelo mundo. Em <b>Porto Alvorada</b>, cidade litorânea cheia de morros, a Academia Horizonte treina jovens despertados. Os personagens são alunos novos. Apagões estranhos e criaturas deformadas aparecem pela cidade, e alguém está por trás disso.</p><p><b>Lume:</b> energia que quanto mais forte o desejo, mais forte o poder. <b>Núcleos:</b> cristais que armazenam Lume; dão poder à força, mas deformam quem os usa. <b>Rankings:</b> de E a A, importam para empregos, respeito e rivalidades.</p></div></details>
+<details class="card"><summary>Locais</summary><div class="b"><p><b>Academia Horizonte:</b> pátio de treino, biblioteca antiga e subsolo proibido. <b>Morro da Gaivota:</b> bairro simples, com feirantes, quadras e becos. <b>Mercado Velho:</b> contatos e boatos, perto do porto. <b>Torre Helix:</b> sede da Helix Corp, brilhante demais para ser inocente. <b>Galpão 9:</b> armazém abandonado no porto, escondendo algo.</p></div></details>
+<details class="card"><summary>Personagens importantes</summary><div class="b"><p><b>Mestre Ônix:</b> gato preto que é um despertado de mais de 70 anos. Preguiçoso e debochado por fora, mestre extraordinário por dentro. Quer formar uma nova geração antes que seja tarde.</p><p><b>Diretora Helena Prado:</b> rígida, justa e cansada. Quer proteger os alunos, mesmo à custa do cargo.</p><p><b>Caio «Vento» Rangel:</b> rival Rank D, talentoso e orgulhoso. Começa antagonista e pode virar aliado.</p><p><b>Dr. Valdemar Crux:</b> pesquisador-chefe da Helix. Quer criar despertados artificiais e vender poder, convencido de que isso salvará o mundo. Charmoso, calmo e perigoso.</p><p><b>Sombra de Néon:</b> elite da Helix, Fonte Véu, leal a Crux por dívida pessoal. Pode ser redimida.</p></div></details>
+<details class="card"><summary>Arco 1: Despertar (sessões 1 a 3)</summary><div class="b"><p><b>1. Faíscas na Noite:</b> os personagens se encontram durante um apagão no Morro da Gaivota e enfrentam uma fera mutada. Um deles usa o poder pela primeira vez, sem controle. Um gato preto observa de um muro.</p><p><b>2. O Gato e a Academia:</b> Ônix os leva à Academia. Entrevista com a Diretora, primeiro treino e primeiro embate com Caio. Revele um Núcleo estranho na fera.</p><p><b>3. Treino Impossível:</b> Ônix impõe um treino absurdo. Treino em equipe, conversa sobre Laços e uma pista sobre o Galpão 9. Marco: Rank D.</p></div></details>
+<details class="card"><summary>Arco 2: O Torneio (sessões 4 a 6)</summary><div class="b"><p><b>4. Torneio Interescolar:</b> duelos em equipe com regras especiais. Caio vira rival e depois aliado de ocasião.</p><p><b>5. Bastidores:</b> um competidor deforma por usar um Núcleo. A Helix patrocina o evento. Investigação (Percepção, Lábia, Tecnologia) e encontro com a Sombra de Néon.</p><p><b>6. Final e Traição:</b> capangas da Helix invadem a final. Proteger o público e capturar uma prova. Revelação: Crux observa os personagens porque o Lume deles é raro. Marco: Rank C para os mais avançados, ou técnica aprimorada.</p></div></details>
+<details class="card"><summary>Arco 3: Eclipse (sessões 7 a 9)</summary><div class="b"><p><b>7. Galpão 9:</b> infiltração, armadilhas e libertação de despertados cativos. O grupo descobre o <b>Projeto Eclipse</b>, que consome o Lume da cidade.</p><p><b>8. A Cidade Escurece:</b> Crux ativa o Eclipse. Defesa de bairros, reunião de aliados (Caio, Diretora, ex-alunos) e duelo com a Sombra de Néon, que pode ser redimida com Coração.</p><p><b>9. Amanhecer:</b> batalha final na Torre Helix contra Crux, que usa um Núcleo gigante. Subida da torre, luta contra o Chefe e a decisão final. Cada jogador tem uma cena de brilho ligada ao seu Laço.</p></div></details>
+<details class="card"><summary>Finais e ganchos</summary><div class="b"><p><b>Heroico:</b> o Eclipse é desfeito e o Lume volta à cidade. <b>Agridoce:</b> o Eclipse acaba, mas um aliado se sacrifica ou perde o poder. <b>Aberto:</b> Crux escapa e a história continua.</p><p><b>Ganchos extras:</b> a origem dos poderes de Ônix e por que ele vive em corpo de gato; um personagem com parente dentro da Helix; um Núcleo que um jogador carrega desde a infância e é diferente; outras cidades com projetos parecidos com o Eclipse.</p></div></details></section>
+</main>
+<nav id="nv"></nav>
+<script>
+var $=function(s){return document.querySelector(s)};
+var ATT=[["for","Força"],["vel","Velocidade"],["per","Percepção"],["con","Controle"],["cor","Coração"]];
+var F=[["Relâmpago","+1 na iniciativa",[["Passo Veloz",1,"Move-se e age antes de todos nesta rodada."],["Rajada de Golpes",2,"+2 de dano ou atinge dois alvos."],["Rastro Elétrico",3,"Se acertar, o alvo fica Atordoado."]]],
+["Brasa","Imune a queimaduras comuns",[["Lança de Fogo",2,"Ataque à distância, dano 5."],["Muralha de Chamas",2,"Cobertura; quem atravessa sofre 3."],["Explosão",4,"Todos em volta sofrem 4."]]],
+["Muralha","+2 de Vitalidade por Rank",[["Pele de Pedra",1,"Reduz 2 de dano até seu próximo turno."],["Impacto Sísmico",3,"+3 de dano e derruba."],["Resistir",2,"Reação: ignora Atordoado ou Derrubado."]]],
+["Véu","+1 em Furtividade",[["Passo na Sombra",1,"Teletransporte entre sombras próximas."],["Ilusão",2,"Imagem falsa; o alvo testa Percepção."],["Golpe Fantasma",3,"Ignora a Defesa se não te viu."]]],
+["Olho Claro","+1 em Observar",[["Ler o Movimento",1,"Reação: +2 na esquiva."],["Ponto Fraco",2,"O próximo ataque de um aliado ignora a Defesa."],["Visão Ampliada",2,"Vê através de paredes e o Lume dos seres."]]],
+["Pulso","+1 de Energia ao descansar",[["Onda de Energia",2,"Dano 4 à distância, empurra."],["Escudo de Luz",2,"Aliado ganha 4 de Vitalidade temporária."],["Cura Vital",3,"Aliado recupera 1d6 + 2."]]],
+["Gravidade","Sem dano de queda",[["Peso Pena",1,"Salto de 10 m ou arremesso fácil."],["Âncora",2,"Alvo preso: não se move e sofre −2 na Defesa."],["Colapso",4,"Área: dano 4 e derruba."]]],
+["Eco","Ouve a longas distâncias",[["Sonar",1,"Localiza seres próximos no escuro."],["Grito Sônico",2,"Dano 4; acerto total atordoa."],["Muralha de Som",2,"Aliados reduzem 2 de dano à distância."]]],
+["Raiz","Fala com plantas; cura 1 por hora perto delas",[["Trepadeiras",2,"Prende: Derrubado e sem movimento."],["Espinhos",2,"Dano 4 à distância."],["Árvore Guardiã",4,"Cobertura: aliados +2 de Defesa."]]],
+["Maré","Respira na água",[["Jato",2,"Dano 4, empurra."],["Gelo Rápido",2,"Chão congelado: −1 de Defesa, derruba."],["Onda",4,"Empurra todos; dano 3."]]],
+["Espelho","+1 em Ajudar",[["Troca",1,"Troca de lugar com um aliado ou cópia."],["Reflexo",2,"Reação: devolve metade do dano."],["Duplo",3,"Cópia (Def 8, Vit 4) por 3 rodadas."]]],
+["Tempo","1 vez por cena prevê a ação de um inimigo (Fonte rara)",[["Aceleração",2,"Aliado ganha movimento extra."],["Pausa",3,"O alvo perde a ação (1 vez por cena)."],["Retrocesso",4,"Aliado repete um teste (1 vez por cena)."]]],
+["Fera","+1 em Percepção para rastrear",[["Garras",1,"+2 de dano."],["Salto Selvagem",1,"Salta até o alvo e ataca."],["Fúria",3,"+2 de Força e dano, −1 de Percepção na cena."]]],
+["Máquina","+1 em Tecnologia e Mecânica",[["Hackear",1,"Controla um aparelho próximo."],["Drone de Lume",2,"Drone: +1 em Observar na cena."],["Sobrecarga",3,"Dano 5; desativa eletrônicos."]]]];
+var AV=[["A Fera do Beco","Combate básico","Uma fera mutada ronda a padaria de Dona Neusa. Três capangas querem o Núcleo dela. O beco tem lixeiras (+1 de Defesa) e uma escada de incêndio. No fim, o grupo decide o destino do Núcleo."],
+["O Sumiço no Mercado Velho","Investigação e conversa","Bia perdeu um pingente que brilha. Três pistas, uma perseguição pelos telhados (Velocidade, Esportes e Controle) e um ladrão de 14 anos, o Pardal, que rouba para pagar o remédio do avô. Lutar ou negociar?"],
+["Treino Impossível","Energia, Ajuda e Fagulhas","Mestre Ônix (Defesa 12, só esquiva) usa um sino na coleira. Em 10 rodadas: tentativa livre, depois técnicas de custo até 2, depois ajuda em equipe (+1 por Ajuda, até +3)."],
+["Apagão no Colégio","Furtividade e proteção","Falta luz na escola. Doze colegas estão no ginásio e uma fera cerca a porta. Rafa, um aluno com Núcleo quebrado, perdeu o controle. Acalme-o com Coração 10+ e evacue todos em 6 rodadas."],
+["Duelo no Telhado","Combate 1 contra 1 e Laços","Caio «Vento» (Def 9, Vit 18, Atq +3, Dano 4) desafia o grupo ao pôr do sol. No meio do duelo, o telhado cede e uma criança fica pendurada. O duelo vira resgate."]];
+var S={n:"",c:"",a:{for:0,vel:2,per:1,con:1,cor:-1},f:0,v:null,e:null,g:null,m:null},rA=0,rM=0,H=[];
+try{var sv=JSON.parse(localStorage.getItem("dz")||"{}");for(var k in sv)S[k]=sv[k]}catch(e){}
+function save(){try{localStorage.setItem("dz",JSON.stringify(S))}catch(e){}}
+function sg(n){return(n>0?"+":"")+n.toString().replace("-","−")}
+/* abas */
+var NM=["Dados","Ficha","Fontes","Regras","Aventuras","Guia","Campanha"];
+NM.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){go(i)};$("#nv").appendChild(b)});
+function go(i){document.querySelectorAll(".tab").forEach(function(t,j){t.classList.toggle("on",i==j)});document.querySelectorAll("nav button").forEach(function(b,j){b.classList.toggle("on",i==j)});window.scrollTo(0,0)}
+go(0);
+/* dados */
+function chips(id,vals,cur,fn){var el=$(id);el.innerHTML="";vals.forEach(function(v){var b=document.createElement("button");b.className="chip"+(v==cur?" on":"");b.textContent=sg(v);b.onclick=function(){fn(v);chips(id,vals,v,fn)};el.appendChild(b)})}
+chips("#ca",[-1,0,1,2,3],0,function(v){rA=v});
+chips("#cm",[-3,-2,-1,0,1,2,3],0,function(v){rM=v});
+$("#rb").onclick=function(){var a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),t=a+b+rA+rM;
+var bd=t>=10?["Sucesso total","var(--ok)"]:t>=7?["Sucesso com custo","var(--mid)"]:["Falha","var(--bad)"];
+var r=$("#res");r.innerHTML='<div class="dice"><div class="die">'+a+'</div><div class="die">'+b+'</div></div><div class="tot">'+t+'</div><div class="band" style="color:'+bd[1]+'">'+bd[0]+'</div><div class="mut">'+a+' + '+b+' '+sg(rA).replace("+","+ ")+(rM?' '+sg(rM):"")+'</div>';
+r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
+H.unshift(t);H=H.slice(0,8);$("#hist").innerHTML=H.map(function(x){return"<span>"+x+"</span>"}).join("")};
+/* ficha */
+F.forEach(function(f,i){var o=document.createElement("option");o.value=i;o.textContent=f[0];$("#ff").appendChild(o)});
+ATT.forEach(function(a){var d=document.createElement("div");d.innerHTML='<label for="a_'+a[0]+'">'+a[1]+'</label><select id="a_'+a[0]+'">'+[2,1,0,-1].map(function(v){return'<option value="'+v+'">'+sg(v)+'</option>'}).join("")+"</select>";$("#at").appendChild(d)});
+function mx(){var a=S.a;return{v:10+2*a.for,e:6+2*a.con,d:7+a.vel,g:Math.max(1,2+a.cor)}}
+function upd(){var m=mx();S.v=S.v==null?m.v:Math.min(S.v,m.v);S.e=S.e==null?m.e:Math.min(S.e,m.e);S.g=S.g==null?m.g:Math.min(S.g,m.g);
+$("#sv").textContent=m.v;$("#se").textContent=m.e;$("#sd").textContent=m.d;$("#sg").textContent=m.g;
+var s=ATT.map(function(a){return S.a[a[0]]}).sort().join(",");$("#wn").textContent=s=="-1,0,1,1,2"?"":"Os valores não seguem a distribuição +2, +1, +1, 0, −1.";
+var rows=[["Vitalidade","v",m.v],["Energia","e",m.e],["Fagulhas","g",m.g]];
+$("#tr").innerHTML=rows.map(function(r){return'<div class="trk"><b>'+r[0]+'</b><button class="chip" data-k="'+r[1]+'" data-d="-1" aria-label="Diminuir '+r[0]+'">−</button><span class="v">'+S[r[1]]+" / "+r[2]+'</span><button class="chip" data-k="'+r[1]+'" data-d="1" aria-label="Aumentar '+r[0]+'">+</button></div>'}).join("");
+document.querySelectorAll("#tr .chip").forEach(function(b){b.onclick=function(){var k=b.dataset.k;S[k]=Math.max(0,Math.min(m[k],S[k]+ +b.dataset.d));upd()}});
+var f=F[S.f];$("#tc").innerHTML='<p><span class="tag">Passiva</span> '+f[1]+"</p><table>"+f[2].slice(0,2).map(function(t){return"<tr><td>"+t[0]+"</td><td>"+t[1]+"</td><td>"+t[2]+"</td></tr>"}).join("")+"</table><p>Terceira técnica no Rank D: <b>"+f[2][2][0]+"</b> ("+f[2][2][1]+" de Energia).</p>";save()}
+$("#nm").value=S.n;$("#cc").value=S.c;$("#ff").value=S.f;
+ATT.forEach(function(a){var el=$("#a_"+a[0]);el.value=S.a[a[0]];el.onchange=function(){S.a[a[0]]=+el.value;upd()}});
+$("#nm").oninput=function(){S.n=this.value;save()};$("#cc").oninput=function(){S.c=this.value;save()};
+$("#ff").onchange=function(){S.f=+this.value;upd()};
+$("#rs").onclick=function(){var m=mx();S.v=m.v;S.e=m.e;S.g=m.g;upd()};
+upd();
+/* fontes */
+$("#fl").innerHTML=F.map(function(f){return'<details class="card"><summary>'+f[0]+'</summary><div class="b"><p><span class="tag">Passiva</span> '+f[1]+"</p><table>"+f[2].map(function(t){return"<tr><td>"+t[0]+"</td><td>"+t[1]+"</td><td>"+t[2]+"</td></tr>"}).join("")+'</table><p class="mut">A coluna do meio é o custo em Energia.</p></div></details>'}).join("");
+/* aventuras */
+$("#av").innerHTML=AV.map(function(a){return'<details class="card"><summary>'+a[0]+'</summary><div class="b"><p><span class="tag">'+a[1]+"</span></p><p>"+a[2]+"</p></div></details>"}).join("");
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
