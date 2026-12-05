@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.demonkase_zsn.twa",
+        "sha256_cert_fingerprints": ["E2:81:F9:EC:C5:A7:DE:6F:7A:F2:3F:1E:94:72:92:1D:29:0E:C1:45:FF:3A:8D:E4:ED:4F:DB:D0:5C:C3:8F:86"]
+      }
+    }]
